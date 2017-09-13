@@ -2,9 +2,18 @@
 
 This page documents the steps to get this app working on a AlphaBot.
 
+## Assembly
+
+The official [user guide](http://www.waveshare.com/wiki/File:AlphaBot-User-Manual.pdf) and [assembly guide](http://www.waveshare.com/wiki/File:AlphaBot-Assembly-Diagram.pdf) do a good job of explaining how to assemble the chassis and sensors. At the moment, this app only uses the wheel encoders, and other sensors are ignored. You don't need to connect the other sensors. Their docs call the wheel encoder 'speed tester', which I guess it is, kinda.
+
+Before you screw everything together, you might want to set up the Raspberry Pi first.
+
 ## Prepare
 
-This doc assumes that you have a Raspberry Pi (3, preferably) with a recent copy of Raspbian, its WiFi is already connected to your network, and that you have `ssh` access to it.
+This doc assumes:
+* You have a Raspberry Pi (3, preferably) with a recent copy of Raspbian.
+* Its WiFi is already connected to your network.
+* You have `ssh` access to it.
 
 Installation takes time, so do the following in preparation:
 
@@ -40,11 +49,15 @@ Installation takes time, so do the following in preparation:
 
 That's it! Everything should be set up correctly.
 
-To run the app, simply type in `sudo npm start`, and follow the instructions on the screen.
+To run the app, simply type in `sudo npm start`, and go to [http://alphabot.local/](http://alphabot.local/) in your browser.
 
 ## Development
 
-This is optional, and is a matter of preference. During development, I like to have the files available on my local machine, so that I can use my preferred editor on my machine to modify files. I'm using Linux as my dev machine, so I use `sshfs` to mount the app folder from the Pi to my machine.
+This app already carries it's development environment with it. All you need is an editor. You don't even need to run anything else. Just run the app as usual using `sudo npm start` and keep that running in a terminal. Then modify files as you please, and everything else Just Works<sup>TM</sup>. Any necessary build steps are run automatically, the app is restarted automatically, and if you made UI changes, the browser is refreshed automatically.
+
+The rest of this is optional, and is a matter of preference. You can skip this if you have some other way of working with remote files.
+
+During development, I like to have the files available on my local machine (as opposed to lying on the Pi), so that I can use my preferred editor on my machine to modify files. I'm using Linux as my dev machine, so I use `sshfs` to mount the app folder from the Pi to my machine.
 
 On my development machine, I type in the following:
 ```
@@ -59,4 +72,4 @@ The remote folder is unmounted when the Pi is shutdown, or when you type in the 
 sudo fusermount -u alphabot
 ```
 
-You can skip this if you have some other way of working with remote files.
+I'm sure similar solutions exist on Windows and Mac. Please feel free to update this doc with any steps you can provide.
