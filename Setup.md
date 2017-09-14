@@ -28,6 +28,7 @@ Installation takes time, so do the following in preparation:
 * Optional, but recommended: Enable mDNS by installing avahi. mDNS will let you address your AlphaBot with a `alphabot.local` address, instead of using its IP address which can change frequently.
   * `sudo apt-get install avahi-daemon`.
   * Modify `/etc/hostname` to contain just `alphabot`, or use `sudo raspi-config` and modify the hostname. This is the `hostname` part of `hostname.local`, so feel free to add your flair.
+  * Add a line to your `/etc/hosts` that says `127.0.1.1   alphabot`. Substitute alphabot with the hostname you chose, if you chose a different one.
 
   If your dev machine is a Mac, you already have mDNS support on your machine. If you are using Windows or Linux, you might need to install software to use mDNS.
 
