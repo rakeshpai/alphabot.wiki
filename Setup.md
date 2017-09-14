@@ -6,6 +6,8 @@ This page documents the steps to get this app working on a AlphaBot.
 
 The official [user guide](http://www.waveshare.com/wiki/File:AlphaBot-User-Manual.pdf) and [assembly guide](http://www.waveshare.com/wiki/File:AlphaBot-Assembly-Diagram.pdf) do a good job of explaining how to assemble the chassis and sensors. At the moment, this app only uses the wheel encoders, and other sensors are ignored. You don't need to connect the other sensors. Their docs call the wheel encoder 'speed tester', which I guess it is, kinda.
 
+The bot, as supplied, has its jumpers configured to route all signals to the Arduino. We aren't using an Arduino here, so you'll have to move them over to route signals to the Pi. The jumpers are yellow in colour, and are marked '22' in the manual on page 9. You'll have to ensure that they on the right side of the column of pins, and not on the left. So, the jumpers should short all the middle (signal) pins to the pins on right (Pi). If you don't do this, the Pi will still power up and work normally, but it won't be able to control any of the hardware on the bot.
+
 Before you screw everything together, you might want to set up the Raspberry Pi first.
 
 ## Prepare
@@ -17,7 +19,7 @@ This doc assumes:
 
 Installation takes time, so do the following in preparation:
 
-* Disconnect the Pi from the rest of the bot, and power it using wall power - a USB phone charger will do the job. Don't do the setup while powered using the supplied batteries. Batteries will be drained, it's voltage will drop, the Pi will brownout, and your OS will end up in a weird corrupted state. Guess how I know.
+* Disconnect the Pi from the rest of the bot, and power it using wall power - a USB phone charger will do the job. Don't do the setup while powered using the supplied batteries. Batteries will be drained, its voltage will drop, the Pi will brownout, and your OS will end up in a weird corrupted state. Guess how I know.
 
 * During the install, it might be a good idea to connect the Pi to an ethernet cable to take advantage of any possible speed improvements. The installation process seems to download the entire Internet, so any speed improvement you can get is worth it.
 
@@ -53,7 +55,7 @@ To run the app, simply type in `sudo npm start`, and go to [http://alphabot.loca
 
 ## Development
 
-This app already carries it's development environment with it. All you need is an editor. You don't even need to run anything else. Just run the app as usual using `sudo npm start` and keep that running in a terminal. Then modify files as you please, and everything else Just Works<sup>TM</sup>. Any necessary build steps are run automatically, the app is restarted automatically, and if you made UI changes, the browser is refreshed automatically.
+This app already carries its development environment with it. All you need is an editor. You don't even need to run anything else. Just run the app as usual using `sudo npm start` and keep that running in a terminal. Then modify files as you please, and everything else Just Works<sup>TM</sup>. Any necessary build steps are run automatically, the app is restarted automatically, and if you made UI changes, the browser is refreshed automatically.
 
 The rest of this is optional, and is a matter of preference. You can skip this if you have some other way of working with remote files.
 
