@@ -49,6 +49,101 @@ Installation takes time, so do the following in preparation:
   cd alphabot-master
   npm install # This will take a while
   ```
+* Optional: Set up LIRC. This lets you control the bot using the supplied remote.
+  * `sudo apt-get install lirc liblircclient-dev`
+  * Edit `/etc/modules` to add the following lines:
+    ```
+    lirc_dev
+    lirc_rpi gpio_in_pin=18
+    ```
+  * Edit your `/boot/config.txt` to add `dtoverlay=lirc-rpi,gpio_in_pin=18`
+  * Modify `/etc/lirc/hardware.conf` to be as follows:
+    ```
+    # /etc/lirc/hardware.conf
+    #
+    # Arguments which will be used when launching lircd
+    LIRCD_ARGS="--uinput"
+     
+    # Don't start lircmd even if there seems to be a good config file
+    # START_LIRCMD=false
+     
+    # Don't start irexec, even if a good config file seems to exist.
+    # START_IREXEC=false
+     
+    # Try to load appropriate kernel modules
+    LOAD_MODULES=true
+     
+    # Run "lircd --driver=help" for a list of supported drivers.
+    DRIVER="default"
+    # usually /dev/lirc0 is the correct setting for systems using udev
+    DEVICE="/dev/lirc0"
+    MODULES="lirc_rpi"
+     
+    # Default configuration files for your hardware if any
+    LIRCD_CONF=""
+    LIRCMD_CONF=""
+    ```
+  * Replace `/etc/lirc/lircd.conf` with the following:
+    ```
+
+    # Please make this file available to others
+    # by sending it to <lirc@bartelmus.de>
+    #
+    # this config file was automatically generated
+    # using lirc-0.9.0-pre1(default) on Tue Sep 19 19:32:37 2017
+    #
+    # contributed by 
+    #
+    # brand:                       CARMP3
+    # model no. of remote control: 
+    # devices being controlled by this remote:
+    #
+
+    begin remote
+
+      name  CARMP3
+      bits           16
+      flags SPACE_ENC|CONST_LENGTH
+      eps            30
+      aeps          100
+
+      header       9102  4472
+      one           617  1625
+      zero          617   544
+      ptrail        616
+      repeat       9104  2204
+      pre_data_bits   16
+      pre_data       0xFF
+      gap          108163
+      toggle_bit_mask 0x0
+
+          begin codes
+              KEY_CHANNELDOWN          0xA25D
+              KEY_CHANNEL              0x629D
+              KEY_CHANNELUP            0xE21D
+              KEY_PREVIOUS             0x22DD
+              KEY_NEXT                 0x02FD
+              KEY_PLAYPAUSE            0xC23D
+              KEY_KPMINUS              0xE01F
+              KEY_KPPLUS               0xA857
+              KEY_FN                   0x906F
+              KEY_0                    0x6897
+              KEY_1                    0x30CF
+              KEY_2                    0x18E7
+              KEY_3                    0x7A85
+              KEY_4                    0x10EF
+              KEY_5                    0x38C7
+              KEY_6                    0x5AA5
+              KEY_7                    0x42BD
+              KEY_8                    0x4AB5
+              KEY_9                    0x52AD
+              KEY_FN_1                 0x9867
+              KEY_FN_2                 0xB04F
+          end codes
+
+    end remote
+    ```
+  * Reboot the Pi. `sudo shutdown -r 0`.
 
 That's it! Everything should be set up correctly.
 
