@@ -13,7 +13,7 @@ When I was getting into robotics, I found it very hard to get my hands on easy-t
 * [[Setup guide | Setup]]
 
 ## Architecture
-  * [[Kinematics | Kinematics]] - Describes the overall data-flow in the app, and how the kinematic equations of the robot model are applied.
+  * [[Data flow|Data flow]] - Describes the overall data-flow in the app - how data from the sensors are routed through the brains, and then to the motors.
 
 ## External resources:
 
