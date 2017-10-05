@@ -14,6 +14,7 @@ When I was getting into robotics, I found it very hard to get my hands on easy-t
 
 ## Architecture
   * [[Data flow|Data flow]] - Describes the overall data-flow in the app - how data from the sensors are routed through the brains, and then to the motors.
+  * [[Behaviours and actions|Behaviours-and-actions]] - Describes how the autonomous navigation of the robot works.
 
 ## External resources:
 
