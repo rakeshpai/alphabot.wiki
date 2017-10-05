@@ -7,14 +7,14 @@ This is the guts of the system that makes the bot navigate autonomously. It is a
 
 Ok, maybe Wikipedia doesn't explain it best. Let me try to explain it with more concrete examples.
 
-The robot is given (by us the programmers) a list of 'behaviours'. These behaviours are ordered in a prioritised list. Let's say the robot is executing a 'drive-straight' behaviour. (I know I haven't explained what behaviours are yet, but just go with the flow for now.) While it's driving straight, let's say it comes up against an obstacle, and one of the sensors detects this. When this happens, a higher priority behaviour called 'avoid-obstacle' takes over from the lower-priority 'drive-straight' behaviour. The 'avoid-obstacle' behaviour effectively _subsumes_ the 'drive-straight' behaviour, hence the name of the architecture. When 'avoid-obstacle' has run its course, and the obstacle has been avoided, it hands control back to the 'drive-straight' behaviour.
+The robot is given (by us the programmers) a list of 'behaviours'. (I know I haven't explained what behaviours are yet, but just go with the flow for now.) These behaviours are ordered in a prioritised list. Let's say the robot is executing a 'drive-straight' behaviour. While it's driving straight, let's say it comes up against an obstacle, and one of the sensors detects this. When this happens, a higher priority behaviour called 'avoid-obstacle' takes over from the lower-priority 'drive-straight' behaviour. The 'avoid-obstacle' behaviour effectively _subsumes_ the 'drive-straight' behaviour, hence the name of the architecture. When 'avoid-obstacle' has run its course, and the obstacle has been avoided, it hands control back to the 'drive-straight' behaviour.
 
-The thing I find most interesting about this architecture is that allows for [emergent behaviours](https://en.wikipedia.org/wiki/Emergence). One way of think of this is to think about birds flying in the familiar v-pattern. They aren't planning to fly like that. They are only trying to get into a comfortable position so as to reduce drag on their wings. The beautiful v-pattern _emerges_ out of this simple behaviour. Similarly, with the subsumption architecture, we can expect complex behaviour that we've never programmed in, to emerge from simpler primitives.
+The thing I find most interesting about this architecture is that it allows for [emergent behaviours](https://en.wikipedia.org/wiki/Emergence). One way of think of this is to think about birds flying in the familiar v-pattern. They aren't planning to fly like that. They are only trying to get into a comfortable position so as to reduce drag on their wings. The beautiful v-pattern _emerges_ out of this simple behaviour. Similarly, with the subsumption architecture, we can expect complex behaviour that we've never programmed in, to emerge from simpler primitives.
 
 ## Behaviours
 Defined in [`/behaviours/`](https://github.com/rakeshpai/alphabot/tree/master/behaviours)
 
-A behaviour essentially consists of two things. The first is a function called `needsControl`, which returns `true` if it wants to take over. The second thing a behaviour has is a list of 'actions'. An example explains it best.
+A behaviour essentially consists of two things. The first is a function called `needsControl`, which returns `true` if it wants to take over. The second is a list of 'actions'. An example explains it best.
 
 ```javascript
 const { createBehaviour } = require('../utils/behaviour-engine');
@@ -43,7 +43,7 @@ Only one behaviour runs at any particular time. However, you can create many suc
 
 This is really the fun part of programming the bot. You can make your bot better by creating new behaviours to handle situations that are unique to your space. Well written behaviours is what makes the robot look intelligent, since it reacts to things in its environment, so it's really fun to try to make it look convincing.
 
-I encourage you to look through the existing behaviours in [`/behaviours`](https://github.com/rakeshpai/alphabot/blob/master/behaviours) to see how they are defined. Once you've understood how it works (and it isn't much harder than the example above), you can add your own new behaviours to the bot.
+I encourage you to look through the existing behaviours in [`/behaviours`](https://github.com/rakeshpai/alphabot/blob/master/behaviours) to see how they are defined. Once you've understood how it works (and it isn't much different to the example above), you can add your own new behaviours to the bot.
 
 ## Actions
 Defined in [`/actions/`](https://github.com/rakeshpai/alphabot/tree/master/actions)
@@ -78,10 +78,14 @@ Turns the robot around the centre of its wheel-base. Options is again a plain ob
 * `time`: Sets the number of milliseconds that the bot should turn for.
 * `direction`: Used if `time` is specified. Defaults to `left` or `counter-clockwise`. Can be `right` or `clockwise`.
 
+When turning, the robot's `velocity` is set to 0, and its `rotation` is managed with a PID controller.
+
 ### `goToGoal(options)`
 
 Goes to a specified location using wheel odometry. Options can be:
-* `x` and `y`: The location that the bot should drive to. The bot adjusts its `velocity` and `rotation` simultaneously to get to the specified location. The coordinates are always calculated with reference to the last reset position of the bot.
+* `x` and `y`: The location that the bot should drive to. The bot adjusts its `velocity` and `rotation` simultaneously to get to the specified location. The coordinates are always calculated using the last reset position of the bot as the origin.
+
+As with `driveStraight`, the `velocity` is set to a ramp function, and the `rotation` is set by a PID controller.
 
 ### Defining actions
 
