@@ -92,7 +92,7 @@ As with `driveStraight`, the `velocity` is set to a ramp function, and the `rota
 Actions are defined using the `createAction` function as follows:
 
 ```javascript
-const createAction = require('../utils/behaviour-engine');
+const { createAction } = require('../utils/behaviour-engine');
 
 module.exports = createAction({
   name: 'Sample action',
@@ -110,13 +110,13 @@ module.exports = createAction({
       }
 
       // This function's return values are sent to the motors
-      return { velocity, steering };
+      return { velocity, rotation };
     }
   }
 })
 ```
 
-Actions get complicated in their internals because this is where control theory, in the form of PID controllers, is applied. Explaining how PID controllers work is out of the scope of this document, but I encourage you to search for tutorials about it. PID controllers are very interesting in their own right, and they are used in all sorts of things all around you. One you know how to spot them, you'll see them in use everywhere, from controlling the temperature in your oven, to controlling the speed of your computer fan.
+Actions get complicated in their internals because this is where control theory, in the form of PID controllers, is applied. Explaining how PID controllers work is out of the scope of this document, but I encourage you to search for tutorials about it. PID controllers are very interesting in their own right, and they are used in all sorts of things all around you. Once you know how to spot them, you'll see them in use everywhere, from controlling the temperature in your oven, to controlling the speed of your computer fan.
 
 ## Arbiter
 
